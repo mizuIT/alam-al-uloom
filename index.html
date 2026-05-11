@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#6c5ce7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عالم العلوم">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>عالم العلوم</title>
+</head>
+<body>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#0d1b2a;font-family:'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl}
+kbd{background:rgba(255,255,255,.25);padding:1px 6px;border-radius:4px;font-family:monospace;font-size:11px}
+
+/* ── MAIN MENU ── */
+#mainMenu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;color:#fff;text-align:center;overflow:hidden;}
+.mm-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;}
+.mm-logo{font-size:72px;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.mm-title{font-size:42px;font-weight:800;letter-spacing:.03em;background:linear-gradient(135deg,#ff9ff3,#ff6b9d,#c44aff,#74b9ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.mm-sub{font-size:16px;opacity:.7;margin-bottom:8px;color:#ccc;}
+.mm-btn{padding:16px 56px;font-size:18px;font-weight:700;border:2px solid rgba(200,100,255,.8);border-radius:14px;background:rgba(150,50,200,.25);color:#fff;cursor:pointer;transition:all .2s;backdrop-filter:blur(4px);}
+.mm-btn:hover{background:rgba(180,80,255,.55);transform:scale(1.04);box-shadow:0 0 40px rgba(180,80,255,.6);}
+.mm-credits{position:absolute;bottom:20px;font-size:12px;opacity:.4;letter-spacing:.02em;text-align:center;line-height:1.8;z-index:2;}
+
+/* ── GRADE SELECT ── */
+#gradeMenu{position:fixed;inset:0;background:linear-gradient(160deg,#0d1b2a,#111e35);color:#fff;display:flex;align-items:center;justify-content:center;overflow-y:auto;}
+.gm-content{position:relative;width:100%;max-width:700px;padding:32px 24px;text-align:center;}
+.gm-back{position:absolute;top:0;right:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#aaa;font-size:13px;padding:7px 16px;border-radius:8px;cursor:pointer;}
+.gm-back:hover{color:#fff;background:rgba(255,255,255,.15);}
+.gm-title{font-size:28px;font-weight:700;margin-bottom:8px;}
+.gm-sub{font-size:14px;opacity:.55;margin-bottom:28px;}
+.gm-cards{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;}
+.gm-card{width:240px;padding:28px 20px;border:2px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.04);cursor:pointer;transition:all .2s;text-align:center;}
+.gm-card:hover{border-color:#6c5ce7;background:rgba(108,92,231,.15);transform:translateY(-4px);box-shadow:0 12px 36px rgba(108,92,231,.3);}
+.gm-card-icon{font-size:40px;margin-bottom:12px;}
+.gm-card-title{font-size:20px;font-weight:700;margin-bottom:8px;}
+.gm-card-desc{font-size:12px;opacity:.55;line-height:1.7;margin-bottom:12px;}
+.gm-card-count{font-size:11px;font-weight:600;color:#a29bfe;background:rgba(108,92,231,.2);padding:3px 12px;border-radius:20px;display:inline-block;}
+.gm-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.ctrl-tag{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 14px;font-size:12px;color:#aaa;}
+
+/* ── SUBJECT SELECT ── */
+#subjectMenu{position:fixed;inset:0;background:linear-gradient(160deg,#0d1b2a,#111e35);color:#fff;display:flex;align-items:center;justify-content:center;overflow-y:auto;}
+.sm-content{position:relative;width:100%;max-width:700px;padding:32px 24px;text-align:center;}
+.sm-back{position:absolute;top:0;right:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#aaa;font-size:13px;padding:7px 16px;border-radius:8px;cursor:pointer;}
+.sm-back:hover{color:#fff;background:rgba(255,255,255,.15);}
+.sm-title{font-size:28px;font-weight:700;margin-bottom:8px;}
+.sm-sub{font-size:14px;opacity:.55;margin-bottom:28px;}
+.sm-cards{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;}
+.sm-card{width:240px;padding:28px 20px;border:2px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.04);cursor:pointer;transition:all .2s;text-align:center;}
+.sm-card.physics-card:hover{border-color:#6c5ce7;background:rgba(108,92,231,.15);transform:translateY(-4px);box-shadow:0 12px 36px rgba(108,92,231,.3);}
+.sm-card.chem-card:hover{border-color:#00b894;background:rgba(0,184,148,.15);transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,184,148,.3);}
+.sm-card-icon{font-size:40px;margin-bottom:12px;}
+.sm-card-title{font-size:20px;font-weight:700;margin-bottom:8px;}
+.sm-card-desc{font-size:12px;opacity:.55;line-height:1.7;margin-bottom:12px;}
+.sm-card-count{font-size:11px;font-weight:600;background:rgba(108,92,231,.2);padding:3px 12px;border-radius:20px;display:inline-block;}
+.sm-card.chem-card .sm-card-count{background:rgba(0,184,148,.2);color:#00cec9;}
+
+/* ── GAME WRAP ── */
+#wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:stretch;}
+canvas{display:block;flex:1;min-height:0;}
+#hud{display:flex;justify-content:space-between;padding:8px 12px 6px;font-size:14px;color:#aaa;background:#0d1b2a;flex-shrink:0;}
+#hud strong{color:#fff}
+#gradeLabel{font-size:12px;font-weight:600;color:#a29bfe;background:rgba(108,92,231,.2);padding:2px 10px;border-radius:12px;}
+#qpanel{position:absolute;bottom:0;left:0;right:0;background:#111827;border-top:2px solid #7F77DD;padding:14px 16px 16px;display:none;z-index:10;direction:rtl;}
+#qpanel .qlabel{font-size:11px;font-weight:500;color:#7F77DD;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+#qpanel .qtext{font-size:15px;font-weight:500;color:#f1f1f1;margin-bottom:12px;line-height:1.6}
+#qpanel .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt-btn{position:relative;padding:10px 12px 10px 36px;font-size:13px;font-weight:500;border:1.5px solid #333;border-radius:8px;background:#1e2535;color:#f1f1f1;cursor:pointer;text-align:right;display:flex;align-items:center;gap:8px;flex-direction:row-reverse;}
+.opt-btn:hover:not(:disabled){background:#252d40;border-color:#7F77DD;color:#a29bfe}
+.opt-btn .badge{min-width:22px;height:22px;border-radius:50%;background:#2a3148;border:1.5px solid #444;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#aaa}
+.opt-btn .mark{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:20px;font-weight:700;line-height:1;display:none}
+.opt-btn.correct{background:#EAF3DE!important;border-color:#639922!important;color:#27500A!important}
+.opt-btn.correct .badge{background:#639922;border-color:#639922;color:#fff}
+.opt-btn.correct .mark{display:block;color:#3B6D11}
+.opt-btn.wrong{background:#FCEBEB!important;border-color:#E24B4A!important;color:#791F1F!important}
+.opt-btn.wrong .badge{background:#E24B4A;border-color:#E24B4A;color:#fff}
+.opt-btn.wrong .mark{display:block;color:#A32D2D}
+.opt-btn:disabled{pointer-events:none;opacity:.75}
+.opt-btn.correct:disabled,.opt-btn.wrong:disabled{opacity:1}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,10,30,0.92);color:#fff;text-align:center;padding:28px;z-index:20;direction:rtl;}
+#overlay h2{font-size:24px;font-weight:600;margin-bottom:8px}
+#overlay p{font-size:14px;opacity:.8;margin-bottom:6px;line-height:1.7}
+#overlay .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 18px;font-size:13px}
+#overlay .ctrl{background:rgba(255,255,255,.1);border-radius:8px;padding:8px 12px;line-height:1.6}
+#startBtn,#changeGradeBtn{padding:11px 28px;font-size:14px;border:1.5px solid rgba(255,255,255,.5);border-radius:8px;background:transparent;color:#fff;cursor:pointer;}
+#startBtn:hover,#changeGradeBtn:hover{background:rgba(255,255,255,.12)}
+#changeGradeBtn{border-color:rgba(162,155,254,.5);color:#a29bfe;}
+#feedback{position:absolute;top:33%;left:50%;transform:translate(-50%,-50%);font-size:22px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .25s;z-index:15;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#pauseMenu{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,10,30,0.93);color:#fff;text-align:center;padding:28px;z-index:25;direction:rtl;backdrop-filter:blur(4px);}
+#pauseMenu h2{font-size:26px;font-weight:700;margin-bottom:6px;}
+#pauseMenu .pause-sub{font-size:13px;opacity:.55;margin-bottom:28px;}
+#pauseMenu .pause-btns{display:flex;flex-direction:column;gap:12px;width:220px;}
+.pause-btn{padding:13px 24px;font-size:15px;font-weight:600;border-radius:10px;cursor:pointer;transition:all .15s;}
+#continueBtn{background:#6c5ce7;border:none;color:#fff;}
+#continueBtn:hover{background:#7d6ff0;}
+#quitBtn{background:transparent;border:2px solid rgba(255,255,255,.3);color:#fff;}
+#quitBtn:hover{border-color:#ff7675;color:#ff7675;background:rgba(255,100,100,.08);}
+.pm-credits{position:absolute;bottom:16px;font-size:11px;opacity:.35;line-height:1.8;}
+#pauseBtn{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;padding:4px 14px;border-radius:6px;cursor:pointer;z-index:5;display:none;}
+#pauseBtn:hover{background:rgba(255,255,255,.18);}
+
+/* ── PWA INSTALL BANNER ── */
+#installBanner{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:999;background:linear-gradient(135deg,#6c5ce7,#a29bfe);color:#fff;border-radius:14px;padding:14px 22px;display:none;align-items:center;gap:14px;box-shadow:0 8px 32px rgba(108,92,231,0.5);max-width:340px;width:90%;direction:rtl;}
+#installBanner .ib-icon{font-size:28px;flex-shrink:0}
+#installBanner .ib-text{flex:1}
+#installBanner .ib-title{font-size:15px;font-weight:700;margin-bottom:2px}
+#installBanner .ib-sub{font-size:11px;opacity:.8}
+#installBanner .ib-btn{background:#fff;color:#6c5ce7;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0}
+#installBanner .ib-close{background:none;border:none;color:rgba(255,255,255,0.7);font-size:18px;cursor:pointer;padding:0;line-height:1;flex-shrink:0}
+</style>
+
+<!-- ═══════════════════ MAIN MENU ═══════════════════ -->
+<div id="mainMenu">
+  <canvas id="bhCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+  <div class="mm-content">
+    <div class="mm-logo">⚛️</div>
+    <h1 class="mm-title">عالم العلوم</h1>
+    <p class="mm-sub">اختر صفك وابدأ المغامرة!</p>
+    <button class="mm-btn" onclick="showGradeSelect()">▶ ابدأ اللعبة</button>
+  </div>
+  <div class="mm-credits">
+    إعداد وتصميم: عمر هاني الخزاعلة · آدم سامر · علاء خدرج · عمر أبو غزالة
+  </div>
+</div>
+
+<!-- ═══════════════════ SUBJECT SELECT ═══════════════════ -->
+<div id="subjectMenu" style="display:none">
+  <div class="sm-content">
+    <button class="sm-back" onclick="showGradeSelect()">← رجوع</button>
+    <h2 class="sm-title" id="smTitle">اختر المادة</h2>
+    <p class="sm-sub">اختر المادة التي تريد أن تلعب بها</p>
+    <div class="sm-cards" id="smCards">
+      <div class="sm-card physics-card" onclick="selectSubject('physics')">
+        <div class="sm-card-icon">⚛️</div>
+        <div class="sm-card-title">الفيزياء</div>
+        <div class="sm-card-desc" id="physicsDesc">حركة · قوى · طاقة · أمواج · كهرباء · ضغط</div>
+        <div class="sm-card-count" style="color:#a29bfe;">40 سؤالاً</div>
+      </div>
+      <div class="sm-card chem-card" id="chemCard" onclick="selectSubject('chemistry')">
+        <div class="sm-card-icon">🧪</div>
+        <div class="sm-card-title">الكيمياء</div>
+        <div class="sm-card-desc">الجدول الدوري · التفاعلات · المحاليل · الروابط · المعادلات</div>
+        <div class="sm-card-count">40 سؤالاً</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ GRADE SELECT ═══════════════════ -->
+<div id="gradeMenu" style="display:none">
+  <div class="gm-content">
+    <button class="gm-back" onclick="showMainMenu()">← رجوع</button>
+    <h2 class="gm-title">اختر الصف الدراسي</h2>
+    <p class="gm-sub">اجمع المكعبات الخضراء ✓ · أجب على الأسئلة الحمراء ؟</p>
+    <div class="gm-cards">
+      <div class="gm-card" onclick="selectGrade(9)">
+        <div class="gm-card-icon">🧪</div>
+        <div class="gm-card-title">الصف التاسع</div>
+        <div class="gm-card-desc">حركة · قوى · طاقة · أمواج · كهرباء · ضغط</div>
+        <div class="gm-card-count">40 سؤالاً</div>
+      </div>
+      <div class="gm-card" onclick="selectGrade(10)">
+        <div class="gm-card-icon">⚡</div>
+        <div class="gm-card-title">الصف العاشر</div>
+        <div class="gm-card-desc">ديناميكا · شغل وطاقة · حرارة · كهرباء · مغناطيسية · ضوء</div>
+        <div class="gm-card-count">40 سؤالاً</div>
+      </div>
+    </div>
+    <div class="gm-controls">
+      <div class="ctrl-tag"><kbd>W</kbd>/<kbd>↑</kbd> مسار أعلى</div>
+      <div class="ctrl-tag"><kbd>S</kbd>/<kbd>↓</kbd> مسار أسفل</div>
+      <div class="ctrl-tag"><kbd>ESC</kbd> إيقاف مؤقت</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ GAME WRAP ═══════════════════ -->
+<div id="wrap" style="display:none">
+  <div id="hud">
+    <span>النقاط: <strong id="scoreEl">0</strong></span>
+    <span id="livesEl">❤️❤️❤️</span>
+    <span id="gradeLabel">الصف التاسع</span>
+    <span>السرعة: <strong id="speedEl">1.0x</strong></span>
+  </div>
+  <button id="pauseBtn" onclick="togglePause()">⏸ إيقاف</button>
+  <canvas id="c" width="680" height="360"></canvas>
+  <div id="qpanel">
+    <div class="qlabel" id="qlabelEl">⚡ فيزياء — أجب للاستمرار!</div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+  </div>
+  <div id="feedback"></div>
+  <div id="pauseMenu">
+    <h2>⏸ اللعبة متوقفة</h2>
+    <div class="pause-sub">اضغط <kbd>ESC</kbd> للمتابعة</div>
+    <div class="pause-btns">
+      <button class="pause-btn" id="continueBtn" onclick="togglePause()">▶ متابعة</button>
+      <button class="pause-btn" id="quitBtn" onclick="quitGame()">✕ الخروج من اللعبة</button>
+    </div>
+    <div class="pm-credits">تصميم وبرمجة: عمر هاني الخزاعلة · آدم سامر · علاء خدرج · عمر أبو غزالة</div>
+  </div>
+  <div id="overlay" style="display:none">
+    <h2 id="ovTitle">⚛️ عالم العلوم</h2>
+    <p id="ovMsg"></p>
+    <div class="cgrid">
+      <div class="ctrl"><kbd>W</kbd> / <kbd>↑</kbd> مسار أعلى</div>
+      <div class="ctrl"><kbd>S</kbd> / <kbd>↓</kbd> مسار أسفل</div>
+      <div class="ctrl">أخضر = +30 نقطة، اجمعها!</div>
+      <div class="ctrl">أحمر = أجب أو تخسر ❤️</div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:4px;">
+      <button id="startBtn">ابدأ الجري ←</button>
+      <button id="changeGradeBtn">تغيير الصف</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+// Dynamic dimensions — always read from canvas
+function W(){ return canvas.width; }
+function H(){ return canvas.height; }
+
+const LANE_COUNT = 3;
+function LANE_H(){ return Math.floor(H() / 4); }
+function BASE_Y(){ return H() - Math.floor(H() * 0.08); }
+const PLAYER_H = 80, PLAYER_W = 28;
+const BLOCK_H = 60, BLOCK_W = 60;
+
+function laneFloor(lane){ return BASE_Y() - lane * LANE_H(); }
+function blockTopY(lane){ return laneFloor(lane) - BLOCK_H; }
+
+// ── أسئلة الصف التاسع ────────────────────────────────────────
+const QUESTIONS_9 = [
+  // الحركة والكينماتيكا
+  {q:"تقطع سيارة 150 متر في 10 ثوانٍ. ما متوسط سرعتها؟", opts:["15 م/ث","1500 م/ث","0.07 م/ث","150 م/ث"], ans:0},
+  {q:"أي من الكميات التالية كمية متجهة؟", opts:["السرعة الاتجاهية","المسافة","الكتلة","السرعة القياسية"], ans:0},
+  {q:"جسم يتسارع بمعدل 4 م/ث² لمدة 5 ثوانٍ من السكون. ما السرعة النهائية؟", opts:["20 م/ث","9 م/ث","0.8 م/ث","4 م/ث"], ans:0},
+  {q:"رسم المسافة-الزمن بخط أفقي يعني أن الجسم...", opts:["يتسارع","يتحرك بسرعة ثابتة","ساكن","يتباطأ"], ans:2},
+  {q:"كرة مرمية للأعلى. عند أعلى نقطة تكون سرعتها...", opts:["أقصاها","9.8 م/ث","صفر","مساوية للابتدائية"], ans:2},
+  {q:"v = u + at. u=0، a=2 م/ث²، t=6ث. v=؟", opts:["12 م/ث","8 م/ث","3 م/ث","2 م/ث"], ans:0},
+  {q:"s = ut + ½at². u=0، a=10، t=3. s=؟", opts:["45 م","30 م","90 م","15 م"], ans:0},
+  {q:"السرعة = المسافة ÷ ...", opts:["التسارع","الكتلة","الزمن","القوة"], ans:2},
+
+  // القوى وقوانين نيوتن
+  {q:"القانون الأول لنيوتن يُسمى أيضاً قانون...", opts:["التسارع","القصور الذاتي","الجاذبية","الفعل ورد الفعل"], ans:1},
+  {q:"F = ma. F=40N، m=8kg. التسارع=؟", opts:["5 م/ث²","320 م/ث²","0.2 م/ث²","48 م/ث²"], ans:0},
+  {q:"أيٌّ من التالي لديه أكبر قصور ذاتي؟", opts:["ريشة","كرة تنس","سيارة","كرة زجاجية"], ans:2},
+  {q:"قوتا الفعل ورد الفعل تؤثران على...", opts:["نفس الجسم","جسمين مختلفين","الأجسام المتحركة فقط","الأجسام عديمة الكتلة"], ans:1},
+  {q:"القوة المحصلة على جسم يتحرك بسرعة ثابتة هي...", opts:["مساوية للوزن","10 N","صفر","أقصاها"], ans:2},
+  {q:"الاحتكاك يعمل دائماً __ اتجاه الحركة.", opts:["في نفس","عمودياً على","عكس","بزاوية 45° على"], ans:2},
+  {q:"الوزن = الكتلة × ؟", opts:["السرعة","الكثافة","g","الضغط"], ans:2},
+  {q:"شخص كتلته 60كغ على الأرض (g=10). وزنه=؟", opts:["600 N","60 N","6 N","6000 N"], ans:0},
+
+  // الطاقة والشغل
+  {q:"الشغل = القوة × ؟", opts:["الزمن","الكتلة","المسافة","السرعة"], ans:2},
+  {q:"W=Fd. F=20N، d=5m. الشغل=؟", opts:["100 J","4 J","25 J","15 J"], ans:0},
+  {q:"وحدة الطاقة؟", opts:["واط","نيوتن","جول","باسكال"], ans:2},
+  {q:"KE = ½mv². m=4kg، v=3m/s. الطاقة الحركية=؟", opts:["18 J","24 J","6 J","36 J"], ans:0},
+  {q:"PE = mgh. m=2kg، g=10، h=5m. طاقة الوضع=؟", opts:["100 J","17 J","1 J","10 J"], ans:0},
+  {q:"القدرة = الشغل ÷ ؟", opts:["القوة","الكتلة","الزمن","المسافة"], ans:2},
+  {q:"آلة تبذل 500J في 10 ثوانٍ. القدرة=؟", opts:["50 W","5000 W","0.02 W","510 W"], ans:0},
+  {q:"قانون حفظ الطاقة يعني أن الطاقة الكلية...", opts:["تزداد دائماً","صفر دائماً","ثابتة","تساوي الطاقة الحركية"], ans:2},
+  {q:"عند سقوط كرة، تتحول طاقة الوضع إلى...", opts:["طاقة كيميائية","طاقة حركية","حرارة فقط","ضوء"], ans:1},
+
+  // الأمواج والصوت
+  {q:"وحدة التردد هي...", opts:["متر","هرتز","واط","نيوتن"], ans:1},
+  {q:"السرعة = التردد × ؟", opts:["السعة","الدور","الطول الموجي","الطور"], ans:2},
+  {q:"الصوت لا يمكنه الانتقال خلال...", opts:["الماء","الصلب","الفراغ","الهواء"], ans:2},
+  {q:"الصوت ذو التردد الأعلى لديه...", opts:["سعة أكبر","طول موجي أكبر","حدة أعلى","سرعة أكبر"], ans:2},
+  {q:"أيٌّ من الأمواج التالية طولية؟", opts:["الضوء","موجات الماء","الصوت","الميكروويف"], ans:2},
+  {q:"v=fλ. f=200Hz، λ=1.7m. v=؟", opts:["340 م/ث","117.6 م/ث","201.7 م/ث","2 م/ث"], ans:0},
+
+  // الكهرباء
+  {q:"V = IR. V=12V، R=4Ω. I=؟", opts:["3 A","48 A","0.33 A","8 A"], ans:0},
+  {q:"وحدة المقاومة؟", opts:["فولت","أمبير","أوم","واط"], ans:2},
+  {q:"في الدائرة التسلسلية، التيار يكون...", opts:["مختلفاً في كل مكان","صفراً","ثابتاً في كل مكان","نصفه"], ans:2},
+  {q:"P = VI. V=10V، I=2A. القدرة=؟", opts:["20 W","5 W","12 W","8 W"], ans:0},
+  {q:"التيار الاتفاقي يتدفق من...", opts:["السالب إلى الموجب","الموجب إلى السالب","الأرض للأعلى","المحايد للحي"], ans:1},
+  {q:"الموصلات الجيدة لها...", opts:["مقاومة عالية","مقاومة منخفضة","جهد صفري","كثافة عالية"], ans:1},
+
+  // الضغط والكثافة
+  {q:"الضغط = القوة ÷ المساحة. F=100N، A=2m². P=؟", opts:["50 Pa","200 Pa","102 Pa","0.02 Pa"], ans:0},
+  {q:"الكثافة = الكتلة ÷ الحجم. m=500g، V=250cm³. الكثافة=؟", opts:["2 g/cm³","125 g/cm³","0.5 g/cm³","750 g/cm³"], ans:0},
+  {q:"ضغط السائل يزداد مع...", opts:["درجة الحرارة فقط","مساحة السطح","العمق","اللون"], ans:2},
+];
+
+// ── أسئلة الصف العاشر (فيزياء المنهج الأردني) ───────────────
+const QUESTIONS_10 = [
+  // الحركة الدورانية والتسارع المركزي
+  {q:"وحدة قياس الزاوية في النظام الدولي هي...", opts:["الدرجة","الراديان","الدورة","الثانية"], ans:1},
+  {q:"التسارع المركزي = v² ÷ ؟", opts:["الكتلة","الزمن","نصف القطر","الطول الموجي"], ans:2},
+  {q:"جسم يدور بسرعة زاوية ثابتة. ماذا يحدث للتسارع المركزي إذا تضاعف نصف القطر؟", opts:["يتضاعف","يتنصف","يربع","لا يتغير"], ans:1},
+  {q:"القوة المركزية تتجه دائماً نحو...", opts:["المماس","خارج الدائرة","مركز الدائرة","الأسفل"], ans:2},
+  {q:"v = rω. r=2م، ω=5 راد/ث. v=؟", opts:["10 م/ث","0.4 م/ث","2.5 م/ث","7 م/ث"], ans:0},
+  {q:"الدور الزمني T = 2π ÷ ؟", opts:["v","r","ω","a"], ans:2},
+
+  // قانون الجاذبية العالمية
+  {q:"قانون الجاذبية العالمية صاغه...", opts:["أينشتاين","نيوتن","غاليليو","أرخميدس"], ans:1},
+  {q:"قوة الجاذبية بين جسمين تتناسب عكسياً مع...", opts:["مجموع الكتلتين","مربع المسافة","الكثافة","السرعة"], ans:1},
+  {q:"ثابت الجاذبية العالمية G يساوي تقريباً...", opts:["9.8 N/kg","6.67×10⁻¹¹ N·m²/kg²","3×10⁸ م/ث","1.6×10⁻¹⁹ C"], ans:1},
+  {q:"وزن جسم على سطح القمر مقارنةً بالأرض...", opts:["مساوٍ","سُدسه","ضعفه","ثُلثه"], ans:1},
+
+  // الحركة الاهتزازية البسيطة (SHM)
+  {q:"في الحركة التوافقية البسيطة، تكون السرعة أقصى ما يمكن عند...", opts:["نقطة الانعكاس","نقطة التوازن","أي نقطة","الحافة العليا"], ans:1},
+  {q:"تردد البندول البسيط يتناسب مع...", opts:["الكتلة","السعة","جذر طول الخيط","السرعة"], ans:2},
+  {q:"في الحركة التوافقية، الطاقة الكلية...", opts:["تتناقص مع الزمن","تتزايد مع الزمن","ثابتة","تساوي طاقة الوضع دائماً"], ans:2},
+
+  // الحرارة وقانون الغازات
+  {q:"قانون بويل ينص على أن الضغط يتناسب عكسياً مع الحجم عند ثبات...", opts:["الكتلة","درجة الحرارة","الضغط","الكثافة"], ans:1},
+  {q:"درجة الصفر المطلق بالمئوية هي...", opts:["0°C","-100°C","-273°C","100°C"], ans:2},
+  {q:"PV = nRT. ما وحدة الثابت R؟", opts:["J/mol","J/(mol·K)","Pa·m³","N/m²"], ans:1},
+  {q:"عند تسخين غاز في حجم ثابت، الضغط...", opts:["يقل","لا يتغير","يزداد","يتحول إلى صفر"], ans:2},
+  {q:"السعة الحرارية النوعية للماء تساوي...", opts:["1 J/(kg·K)","4200 J/(kg·K)","420 J/(kg·K)","100 J/(kg·K)"], ans:1},
+  {q:"Q = mcΔT. m=2kg، c=500J/(kg·K)، ΔT=10K. Q=؟", opts:["10000 J","1000 J","100 J","5000 J"], ans:0},
+
+  // الكهرباء الساكنة والمجال الكهربائي
+  {q:"قانون كولوم يشبه قانون...", opts:["نيوتن الثاني","الجاذبية العالمية","حفظ الطاقة","الانعكاس"], ans:1},
+  {q:"وحدة الشحنة الكهربائية؟", opts:["فولت","أمبير","كولوم","فاراد"], ans:2},
+  {q:"المجال الكهربائي E = F ÷ ؟", opts:["m","V","q","r²"], ans:2},
+  {q:"خطوط المجال الكهربائي تخرج من الشحنة...", opts:["السالبة","المحايدة","الموجبة","الكبيرة"], ans:2},
+  {q:"طاقة الجهد الكهربائي V = W ÷ ؟", opts:["m","t","q","F"], ans:2},
+  {q:"مكثف مشحون يُخزّن...", opts:["قدرة كهربائية","طاقة في مجال كهربائي","تياراً مستمراً","مقاومة"], ans:1},
+
+  // التيار المتردد والدوائر الكهربائية المتقدمة
+  {q:"في الدارة التفرعية (المتوازية)، الجهد على كل مقاومة...", opts:["مختلف","ثابت ومتساوٍ","يساوي صفراً","يتوزع بالتساوي"], ans:1},
+  {q:"مقاومتان 6Ω و3Ω على التوازي. المقاومة المكافئة=؟", opts:["9 Ω","2 Ω","0.5 Ω","18 Ω"], ans:1},
+  {q:"التيار المتردد (AC) يتميز بأن اتجاهه...", opts:["ثابت","يتغير بشكل دوري","يزداد دائماً","يساوي صفراً"], ans:1},
+  {q:"المحول الكهربائي يعمل على مبدأ...", opts:["التيار المستمر","الحث المغناطيسي المتبادل","المقاومة الحرارية","التفريغ الكهربائي"], ans:1},
+
+  // المغناطيسية والحث الكهرومغناطيسي
+  {q:"قاعدة اليد اليمنى تُستخدم لإيجاد...", opts:["اتجاه الجاذبية","اتجاه المجال المغناطيسي حول موصل","سرعة الضوء","شدة التيار"], ans:1},
+  {q:"قانون فاراداي يتعلق بـ...", opts:["الجاذبية","الحث الكهرومغناطيسي","المجال الكهربائي الساكن","قانون الغازات"], ans:1},
+  {q:"وحدة المجال المغناطيسي B هي...", opts:["كولوم","تسلا","فولت","واط"], ans:1},
+  {q:"المحرك الكهربائي يحوّل الطاقة الكهربائية إلى...", opts:["ضوء","حرارة فقط","طاقة حركية","طاقة كيميائية"], ans:2},
+
+  // الضوء والبصريات
+  {q:"سرعة الضوء في الفراغ تساوي تقريباً...", opts:["3×10⁶ م/ث","3×10⁸ م/ث","3×10⁵ م/ث","3×10¹⁰ م/ث"], ans:1},
+  {q:"قانون سنل للانكسار: n₁sinθ₁ = ؟", opts:["n₂cosθ₂","n₁sinθ₂","n₂sinθ₂","n₂tanθ₂"], ans:2},
+  {q:"عدسة محدبة تُستخدم لتصحيح...", opts:["قِصَر النظر","طول النظر","الحَول","الزرق"], ans:1},
+  {q:"مؤشر الانكسار n = c ÷ ؟", opts:["λ","f","v","T"], ans:2},
+  {q:"الألوان الأساسية للضوء هي...", opts:["أحمر وأصفر وأزرق","أحمر وأخضر وأزرق","أخضر وبرتقالي وبنفسجي","أبيض وأسود وأحمر"], ans:1},
+  {q:"الزاوية الحرجة تحدث عند انتقال الضوء من وسط...", opts:["خفيف إلى كثيف","كثيف إلى خفيف","متوازٍ إلى مائل","شفاف إلى معتم"], ans:1},
+];
+
+// ── المنهج المختار ────────────────────────────────────────────
+let selectedGrade = 9;
+let selectedSubject = 'physics';
+let ALL_QUESTIONS = QUESTIONS_9;
+
+// ── أسئلة الكيمياء للصف التاسع ──────────────────────────────
+const QUESTIONS_CHEM_9 = [
+  // الجدول الدوري والعناصر
+  {q:"العدد الذري للكربون هو...", opts:["6","12","8","14"], ans:0},
+  {q:"العنصر الذي رمزه Na هو...", opts:["النيتروجين","الصوديوم","النيكل","النيون"], ans:1},
+  {q:"عدد البروتونات في نواة الأكسجين...", opts:["16","8","6","2"], ans:1},
+  {q:"الجدول الدوري رتّب العناصر حسب...", opts:["الكتلة الذرية","العدد الذري","اللون","الكثافة"], ans:1},
+  {q:"العنصر الذي رمزه Fe هو...", opts:["الفلور","الفسفور","الحديد","الفرنسيوم"], ans:2},
+  {q:"الغازات النبيلة توجد في المجموعة...", opts:["1","17","18","2"], ans:2},
+  {q:"عدد مستويات الطاقة في ذرة الصوديوم (Z=11)...", opts:["1","2","3","4"], ans:2},
+  {q:"الكتلة الذرية للهيدروجين تساوي تقريباً...", opts:["2","4","1","8"], ans:2},
+
+  // الروابط الكيميائية
+  {q:"الرابطة بين Na وCl هي رابطة...", opts:["تساهمية","أيونية","فلزية","هيدروجينية"], ans:1},
+  {q:"جزيء الماء H₂O فيه نوع الرابطة...", opts:["أيونية","فلزية","تساهمية","نووية"], ans:2},
+  {q:"الرابطة التساهمية تنشأ باشتراك...", opts:["إلكترونات","بروتونات","نيوترونات","فوتونات"], ans:0},
+  {q:"عدد الروابط في جزيء N₂ هو...", opts:["رابطة واحدة","رابطتان","ثلاث روابط","أربع روابط"], ans:2},
+  {q:"أيون الكلوريد Cl⁻ يحمل شحنة...", opts:["موجبة","سالبة","محايدة","متغيرة"], ans:1},
+  {q:"الفلزات القلوية في المجموعة الأولى تميل إلى...", opts:["كسب إلكترون","كسب 2 إلكترون","فقد إلكترون","فقد بروتون"], ans:2},
+
+  // التفاعلات الكيميائية
+  {q:"في التفاعل: 2H₂ + O₂ → 2H₂O، المواد المتفاعلة هي...", opts:["الماء فقط","H₂ وO₂","O₂ فقط","H₂ فقط"], ans:1},
+  {q:"قانون حفظ الكتلة يعني أن كتلة المواد...", opts:["تزداد بعد التفاعل","تقل بعد التفاعل","ثابتة قبل وبعد التفاعل","تتحول لطاقة"], ans:2},
+  {q:"التفاعل الذي يحرر حرارة يسمى...", opts:["ماص للحرارة","طارد للحرارة","محايد","تبادلي"], ans:1},
+  {q:"التفاعل الذي يمتص حرارة يسمى...", opts:["طارد للحرارة","ماص للحرارة","عكوس","تكاثفي"], ans:1},
+  {q:"عند إضافة حمض إلى قاعدة تحدث...", opts:["أكسدة","اختزال","تعادل","تحلل"], ans:2},
+  {q:"المعادلة الكيميائية تكون موزونة عندما...", opts:["تتساوى المواد المتفاعلة والناتجة","عدد الذرات في الطرفين متساوٍ","تختفي المواد المتفاعلة","يتحرر غاز"], ans:1},
+
+  // المحاليل والحموض والقواعد
+  {q:"pH = 7 يعني أن المحلول...", opts:["حمضي","قلوي","متعادل","مشبع"], ans:2},
+  {q:"pH أقل من 7 يعني أن المحلول...", opts:["قلوي","متعادل","حمضي","مشبع"], ans:2},
+  {q:"حمض الكبريتيك H₂SO₄ يُصنَّف على أنه...", opts:["قاعدة قوية","حمض قوي","ملح","محلول متعادل"], ans:1},
+  {q:"هيدروكسيد الصوديوم NaOH هو...", opts:["حمض قوي","ملح قابل للذوبان","قاعدة قوية","مؤكسد"], ans:2},
+  {q:"مؤشر الليتموس يتحول للأحمر في وجود...", opts:["قاعدة","حمض","ماء","ملح"], ans:1},
+  {q:"الكثافة = الكتلة ÷ الحجم. m=80g, V=40ml. الكثافة=؟", opts:["2 g/ml","0.5 g/ml","3200 g/ml","120 g/ml"], ans:0},
+
+  // الخواص الفيزيائية والكيميائية
+  {q:"الخاصية الكيميائية للحديد أنه...", opts:["موصل للكهرباء","يصدأ في الهواء الرطب","لامع","صلب"], ans:1},
+  {q:"نقطة الغليان للماء عند ضغط جوي طبيعي...", opts:["0°C","100°C","37°C","50°C"], ans:1},
+  {q:"التقطير يُستخدم للفصل بين سائلين...", opts:["متماثلين في نقطة الغليان","مختلفين في نقطة الغليان","لا يمتزجان","لهما نفس الكثافة"], ans:1},
+  {q:"الفلزات عموماً...", opts:["عازلة للكهرباء","موصلة للكهرباء","هشة وقصيفة","غازية في درجة الحرارة العادية"], ans:1},
+  {q:"اللافلزات تقع في الجانب...", opts:["الأيسر من الجدول الدوري","الأسفل من الجدول الدوري","الأيمن من الجدول الدوري","المنتصف من الجدول الدوري"], ans:2},
+
+  // الصيغ الكيميائية والمول
+  {q:"صيغة ثاني أكسيد الكربون...", opts:["CO","CO₂","C₂O","C₂O₃"], ans:1},
+  {q:"صيغة الأمونيا...", opts:["NO₃","NH₃","N₂H","H₂N₂"], ans:1},
+  {q:"الكتلة المولية للماء H₂O = ؟", opts:["10 g/mol","18 g/mol","16 g/mol","20 g/mol"], ans:1},
+  {q:"عدد أفوجادرو يساوي تقريباً...", opts:["6.02×10²³","3.14×10²³","9.8×10²³","1.6×10⁻¹⁹"], ans:0},
+  {q:"مول واحد من الكربون كتلته...", opts:["6 g","14 g","12 g","24 g"], ans:2},
+  {q:"التفاعل: Zn + 2HCl → ZnCl₂ + H₂ ↑ يُنتج...", opts:["الأكسجين","الهيدروجين","الكلور","النيتروجين"], ans:1},
+  {q:"الأكسدة تعني...", opts:["اكتساب الإلكترونات","فقدان الإلكترونات","اكتساب البروتونات","فقدان النيوترونات"], ans:1},
+  {q:"المحفز الكيميائي يعمل على...", opts:["تغيير المواد الناتجة","رفع درجة الحرارة","تسريع التفاعل دون استهلاك نفسه","إنتاج طاقة إضافية"], ans:2},
+];
+
+// ── أسئلة الكيمياء للصف العاشر (المنهج الأردني) ─────────────
+const QUESTIONS_CHEM_10 = [
+  // الجدول الدوري الحديث وخصائص العناصر
+  {q:"عدد العناصر في الدورة الثالثة من الجدول الدوري هو...", opts:["2","8","18","32"], ans:1},
+  {q:"مع تزايد العدد الذري في الدورة، نصف قطر الذرة...", opts:["يزداد","يبقى ثابتاً","يتناقص","يتضاعف"], ans:2},
+  {q:"طاقة التأين الأولى للصوديوم أقل من المغنيسيوم لأن...", opts:["الصوديوم أثقل","الصوديوم لديه إلكترون تكافؤ واحد أسهل في الإزالة","المغنيسيوم معدن","الصوديوم أكثر كثافة"], ans:1},
+  {q:"السالبية الكهربائية تزداد في الجدول الدوري كلما اتجهنا...", opts:["يساراً وأسفلاً","يميناً وأعلى","يساراً وأعلى","يميناً وأسفلاً"], ans:1},
+  {q:"العناصر في المجموعة الثانية تسمى...", opts:["الفلزات القلوية","الفلزات القلوية الأرضية","الهالوجينات","الغازات النبيلة"], ans:1},
+  {q:"أيٌّ من التالي لديه أكبر سالبية كهربائية؟", opts:["الكلور","الأكسجين","الفلور","النيتروجين"], ans:2},
+  {q:"الإلكترونات في المستوى الفرعي d تبدأ الظهور في الدورة...", opts:["الأولى","الثانية","الثالثة","الرابعة"], ans:2},
+  {q:"إلكترونات التكافؤ لعنصر المجموعة 16 هي...", opts:["2","4","6","8"], ans:2},
+
+  // الروابط الكيميائية والبنية الجزيئية
+  {q:"شكل جزيء الماء H₂O هو...", opts:["خطي","زاوي","مثلثي مستوٍ","رباعي الأوجه"], ans:1},
+  {q:"جزيء NH₃ له شكل...", opts:["خطي","هرمي ثلاثي","مثلثي مستوٍ","زاوي"], ans:1},
+  {q:"نظرية VSEPR تُستخدم للتنبؤ بـ...", opts:["نوع الرابطة","شكل الجزيء","طول الرابطة","درجة الغليان"], ans:1},
+  {q:"الرابطة الهيدروجينية أقوى ما تكون بين جزيئات...", opts:["CH₄","CO₂","HF","H₂S"], ans:2},
+  {q:"في جزيء CO₂، زاوية الرابطة هي...", opts:["104.5°","107°","120°","180°"], ans:3},
+  {q:"قوى فان درفالز هي قوى...", opts:["كيميائية قوية","أيونية","بين جزيئية ضعيفة","مغناطيسية"], ans:2},
+  {q:"الجزيئات القطبية تحل في المذيبات...", opts:["غير القطبية","القطبية","الكيتونية فقط","غير العضوية فقط"], ans:1},
+  {q:"الرابطة في O₂ هي رابطة...", opts:["أحادية","ثنائية","ثلاثية","رباعية"], ans:1},
+
+  // الكيمياء الحرارية والديناميكا الحرارية
+  {q:"التفاعل الطارد للحرارة يكون فيه ΔH...", opts:["موجباً","صفراً","سالباً","لا نهائياً"], ans:2},
+  {q:"ΔH للتفاعل = ΔH المنتجات − ΔH المتفاعلات. هذا ينص عليه...", opts:["قانون هس","قانون بويل","قانون فاراداي","قانون أفوجادرو"], ans:0},
+  {q:"الحرارة الناتجة عن احتراق مول من مادة ما تسمى...", opts:["حرارة التكوين","حرارة التحلل","حرارة الاحتراق","حرارة الذوبان"], ans:2},
+  {q:"حرارة تكوين العنصر في حالته القياسية تساوي...", opts:["ΔH موجبة","ΔH سالبة","صفراً","قيمة ثابتة"], ans:2},
+  {q:"Q = mcΔT. m=500g، c=4.18 J/g·K، ΔT=10K. Q=؟", opts:["20900 J","2090 J","418 J","209 J"], ans:0},
+  {q:"الانتروبيا S تقيس...", opts:["الطاقة الحرة","درجة الفوضى أو الاضطراب","الحرارة المنبعثة","تركيز المحلول"], ans:1},
+
+  // التوازن الكيميائي
+  {q:"التوازن الكيميائي يحدث عندما...", opts:["تتوقف التفاعلات","سرعة التفاعل الأمامي = سرعة التفاعل العكسي","تنتهي المواد المتفاعلة","يصبح التركيز صفراً"], ans:1},
+  {q:"مبدأ لوشاتيليه ينص على أن النظام يتكيف ليعارض...", opts:["التوازن","أي تغيير خارجي يطرأ عليه","زيادة التركيز فقط","انخفاض الضغط فقط"], ans:1},
+  {q:"زيادة تركيز المواد المتفاعلة يحرّك التوازن نحو...", opts:["المتفاعلات","المنتجات","لا يتغير","يتوقف التفاعل"], ans:1},
+  {q:"ثابت التوازن Kc > 1 يعني أن...", opts:["التوازن يميل نحو المتفاعلات","التوازن يميل نحو المنتجات","لا توجد منتجات","التفاعل عكوس فقط"], ans:1},
+  {q:"رفع درجة الحرارة لتفاعل ماص للحرارة يحرّك التوازن...", opts:["نحو المتفاعلات","لا يؤثر","نحو المنتجات","يوقف التوازن"], ans:2},
+  {q:"المحفّز يؤثر على التوازن الكيميائي بأنه...", opts:["يحرّك التوازن للمنتجات","يرفع قيمة Kc","لا يغير موضع التوازن بل يسرّع بلوغه","يخفض Kc"], ans:2},
+
+  // الأحماض والقواعد (نظرية برونستد-لوري وأريانيوس)
+  {q:"وفق تعريف أريانيوس، الحمض هو المادة التي...", opts:["تقبل H⁺","تعطي OH⁻","تعطي H⁺ في الماء","تقبل إلكترونات"], ans:2},
+  {q:"وفق برونستد-لوري، القاعدة هي...", opts:["مُعطية بروتون","مُعطية إلكترون","قابلة للبروتون","مستقبلة بروتون"], ans:3},
+  {q:"حمض HCl في الماء يتأين إلى...", opts:["H⁺ وCl","H₂ وCl⁻","H⁺ وCl⁻","H₃O⁺ فقط"], ans:2},
+  {q:"ثابت تأين الماء Kw عند 25°C يساوي...", opts:["10⁻⁷","10⁻¹⁴","10⁻⁶","10⁻¹²"], ans:1},
+  {q:"محلول pH = 3 تركيزه من H⁺ هو...", opts:["10⁻³ M","10⁻¹¹ M","3 M","0.3 M"], ans:0},
+  {q:"المحلول الذي pH = 11 هو محلول...", opts:["متعادل","حمضي ضعيف","قلوي","قلوي جداً"], ans:3},
+  {q:"تفاعل التعادل ينتج...", opts:["حمضاً وماء","ملحاً وماء","قاعدة وحمض","غازاً وماء"], ans:1},
+  {q:"المحلول المنظم (Buffer) يقاوم تغير...", opts:["الكثافة","درجة الحرارة","pH","الضغط"], ans:2},
+
+  // الكيمياء الكهروكيميائية والأكسدة والاختزال
+  {q:"في الأكسدة، عدد أكسدة العنصر...", opts:["يقل","يبقى ثابتاً","يزداد","يصبح صفراً"], ans:2},
+  {q:"في الاختزال، العنصر...", opts:["يفقد إلكترونات","يكتسب إلكترونات","يفقد بروتونات","يكتسب بروتونات"], ans:1},
+  {q:"الأنود في خلية التحليل الكهربائي هو القطب...", opts:["السالب حيث يحدث الاختزال","الموجب حيث تحدث الأكسدة","الموجب حيث يحدث الاختزال","السالب حيث تحدث الأكسدة"], ans:1},
+  {q:"في التحليل الكهربائي للماء، ينتج عند الكاثود...", opts:["أكسجين","هيدروجين","كلور","هيدروكسيد"], ans:1},
+  {q:"عدد أكسدة المنغنيز في KMnO₄ هو...", opts:["+2","+4","+6","+7"], ans:3},
+  {q:"المادة التي تكتسب إلكترونات في تفاعل الأكسدة والاختزال تسمى...", opts:["عامل مؤكسد","عامل مختزل","حمض","قاعدة"], ans:0},
+];
+
+// ── قوائم التنقل ──────────────────────────────────────────────
+function showMainMenu(){
+  document.getElementById('gradeMenu').style.display='none';
+  document.getElementById('subjectMenu').style.display='none';
+  document.getElementById('wrap').style.display='none';
+  document.getElementById('mainMenu').style.display='flex';
+  startBlackHole();
+}
+
+// ── Black Hole Animation (Interstellar style) ────────────────
+let bhRAF=null;
+function startBlackHole(){
+  if(bhRAF) return;
+  const bc=document.getElementById('bhCanvas');
+  const bx=bc.getContext('2d');
+
+  function resize(){ bc.width=window.innerWidth; bc.height=window.innerHeight; }
+  resize();
+  window.addEventListener('resize',resize);
+
+  // Static background stars
+  const stars=[];
+  for(let i=0;i<300;i++) stars.push({
+    x:Math.random(), y:Math.random(),
+    size:Math.random()<0.1?1.8:0.9,
+    alpha:0.15+Math.random()*0.85,
+    tw:Math.random()*Math.PI*2,
+    tws:0.005+Math.random()*0.02
+  });
+
+  // Accretion disk particles — 2400 for dense disk like reference
+  const DISK=[];
+  for(let i=0;i<2400;i++){
+    const r=1.02+Math.pow(Math.random(),0.55)*3.2; // normalized: 1=horizon
+    const a=Math.random()*Math.PI*2;
+    const cp=(r-1.02)/3.2; // 0=inner,1=outer
+    // Colors: innermost=white/pale yellow, mid=gold/orange, outer=brown/dark red
+    let h,s,l;
+    if(cp<0.15){h=45;s=10+cp*80;l=95-cp*30;}
+    else if(cp<0.45){h=35-cp*20;s=75+cp*15;l=68-cp*35;}
+    else{h=18-cp*8;s=55+cp*10;l=22+cp*8;}
+    const bright=Math.pow(Math.max(0,1-cp*0.85),1.2);
+    DISK.push({
+      r,a,
+      speed:(0.003+0.015/r)*(0.8+Math.random()*0.4)*(Math.random()<0.92?1:-1),
+      h,s,l,
+      alpha:(0.25+bright*0.75)*(0.5+Math.random()*0.5),
+      size:0.4+bright*3.0*(0.4+Math.random()*0.6),
+      tilt:0.115+Math.random()*0.035 // very flat like reference
+    });
+  }
+
+  let t=0;
+  function drawBH(){
+    bhRAF=requestAnimationFrame(drawBH);
+    if(document.getElementById('mainMenu').style.display==='none'){
+      cancelAnimationFrame(bhRAF); bhRAF=null; return;
+    }
+    t+=0.016;
+    const CX=bc.width/2, CY=bc.height/2;
+    const R=Math.min(bc.width,bc.height)*0.17; // event horizon radius
+
+    // Black background
+    bx.fillStyle='#000';
+    bx.fillRect(0,0,bc.width,bc.height);
+
+    // Stars with gentle twinkle
+    stars.forEach(s=>{
+      s.tw+=s.tws;
+      bx.globalAlpha=s.alpha*(0.55+0.45*Math.sin(s.tw));
+      bx.fillStyle='#fff';
+      bx.beginPath();
+      bx.arc(s.x*bc.width, s.y*bc.height, s.size, 0, Math.PI*2);
+      bx.fill();
+    });
+    bx.globalAlpha=1;
+
+    // Outer disk glow — wide horizontal band like in reference
+    const diskW=R*4.5;
+    for(let g=0;g<5;g++){
+      const gg=bx.createRadialGradient(CX,CY,R*1.05,CX,CY,diskW*(0.5+g*0.15));
+      gg.addColorStop(0,'rgba(0,0,0,0)');
+      gg.addColorStop(0.3,`rgba(${160-g*18},${80-g*10},${10},${0.06-g*0.01})`);
+      gg.addColorStop(0.7,`rgba(${100-g*15},${45-g*8},${5},${0.04-g*0.007})`);
+      gg.addColorStop(1,'rgba(0,0,0,0)');
+      bx.fillStyle=gg;
+      bx.beginPath();
+      bx.ellipse(CX,CY,diskW*(0.5+g*0.15),R*0.55,0,0,Math.PI*2);
+      bx.fill();
+    }
+
+    // DISK PARTICLES — back half first (goes behind black hole)
+    DISK.forEach(p=>{
+      p.a+=p.speed;
+      const px=Math.cos(p.a)*p.r*R;
+      const py=Math.sin(p.a)*p.r*R*p.tilt;
+      if(py<0){ // back half
+        const ef=Math.min(1,Math.max(0,(Math.sqrt(px*px+(py/p.tilt)**2)/R-1.0)/0.2));
+        bx.globalAlpha=p.alpha*ef*0.7;
+        bx.fillStyle=`hsl(${p.h},${p.s}%,${p.l}%)`;
+        bx.beginPath(); bx.arc(CX+px,CY+py,p.size,0,Math.PI*2); bx.fill();
+      }
+    });
+    bx.globalAlpha=1;
+
+    // GRAVITATIONAL LENSING ARC — the key Interstellar feature:
+    // back part of disk appears bent OVER the top of the black hole
+    // Draw as a bright curved arc that hugs the top of the event horizon
+    bx.save();
+    bx.translate(CX,CY);
+    // Multiple arc passes, decreasing thickness = the lensed glow band
+    const lensColors=[
+      [255,245,200,0.55],[255,220,130,0.45],[255,180,70,0.35],
+      [220,130,40,0.25],[160,80,20,0.15],[100,40,10,0.08]
+    ];
+    lensColors.forEach(([lr,lg,lb,la],i)=>{
+      const arcR=R*(1.01+i*0.06);
+      const thick=R*(0.072-i*0.009);
+      // Clip to top half only (back of disk bent over top)
+      bx.save();
+      bx.beginPath();
+      bx.rect(-R*5,-R*2.5,R*10,R*2.5); // top half clip
+      bx.clip();
+      bx.beginPath();
+      bx.ellipse(0,0,arcR*3.2,thick,0,0,Math.PI*2);
+      bx.fillStyle=`rgba(${lr},${lg},${lb},${la})`;
+      bx.fill();
+      bx.restore();
+    });
+    bx.restore();
+    bx.globalAlpha=1;
+
+    // SHADOW — soft-edged black sphere covering event horizon
+    const sh=bx.createRadialGradient(CX,CY,R*0.7,CX,CY,R*1.18);
+    sh.addColorStop(0,'rgba(0,0,0,1)');
+    sh.addColorStop(0.78,'rgba(0,0,0,1)');
+    sh.addColorStop(0.92,'rgba(0,0,0,0.7)');
+    sh.addColorStop(1,'rgba(0,0,0,0)');
+    bx.fillStyle=sh;
+    bx.beginPath(); bx.arc(CX,CY,R*1.2,0,Math.PI*2); bx.fill();
+
+    // PHOTON RING — the bright ring right at the shadow edge
+    for(let pr=0;pr<5;pr++){
+      const prR=R*(1.0+pr*0.045);
+      const prAlpha=0.65-pr*0.11;
+      const inner=bx.createRadialGradient(CX,CY,prR-1,CX,CY,prR+R*0.09);
+      inner.addColorStop(0,'rgba(0,0,0,0)');
+      inner.addColorStop(0.4,`rgba(${255},${215-pr*25},${100-pr*20},${prAlpha})`);
+      inner.addColorStop(1,'rgba(0,0,0,0)');
+      bx.fillStyle=inner;
+      bx.beginPath(); bx.arc(CX,CY,prR+R*0.09,0,Math.PI*2); bx.fill();
+    }
+
+    // Solid black event horizon
+    bx.fillStyle='#000';
+    bx.beginPath(); bx.arc(CX,CY,R*0.97,0,Math.PI*2); bx.fill();
+
+    // DISK PARTICLES — front half (in front of black hole)
+    DISK.forEach(p=>{
+      const px=Math.cos(p.a)*p.r*R;
+      const py=Math.sin(p.a)*p.r*R*p.tilt;
+      if(py>=0){ // front half
+        const ef=Math.min(1,Math.max(0,(Math.sqrt(px*px+(py/p.tilt)**2)/R-1.0)/0.18));
+        bx.globalAlpha=p.alpha*ef;
+        bx.fillStyle=`hsl(${p.h},${p.s}%,${p.l}%)`;
+        bx.beginPath(); bx.arc(CX+px,CY+py,p.size,0,Math.PI*2); bx.fill();
+      }
+    });
+    bx.globalAlpha=1;
+
+    // Final black core — clean
+    bx.fillStyle='#000';
+    bx.beginPath(); bx.arc(CX,CY,R*0.94,0,Math.PI*2); bx.fill();
+
+    // Very subtle inner edge shimmer
+    const edgeGlow=bx.createRadialGradient(CX,CY,R*0.93,CX,CY,R*1.02);
+    edgeGlow.addColorStop(0,'rgba(0,0,0,0)');
+    edgeGlow.addColorStop(0.5,'rgba(255,200,100,0.06)');
+    edgeGlow.addColorStop(1,'rgba(0,0,0,0)');
+    bx.fillStyle=edgeGlow;
+    bx.beginPath(); bx.arc(CX,CY,R*1.02,0,Math.PI*2); bx.fill();
+  }
+  drawBH();
+}
+
+function showGradeSelect(){
+  document.getElementById('mainMenu').style.display='none';
+  document.getElementById('subjectMenu').style.display='none';
+  document.getElementById('wrap').style.display='none';
+  document.getElementById('gradeMenu').style.display='flex';
+}
+
+function selectGrade(grade){
+  selectedGrade = grade;
+  document.getElementById('gradeMenu').style.display='none';
+  showSubjectSelect(grade);
+}
+
+function showSubjectSelect(grade){
+  document.getElementById('gradeMenu').style.display='none';
+  document.getElementById('wrap').style.display='none';
+  const chemCard = document.getElementById('chemCard');
+  const smTitle = document.getElementById('smTitle');
+  const physicsDesc = document.getElementById('physicsDesc');
+  smTitle.textContent = grade===9 ? 'اختر المادة — الصف التاسع' : 'اختر المادة — الصف العاشر';
+  if(grade===9){
+    physicsDesc.textContent='حركة · قوى · طاقة · أمواج · كهرباء · ضغط';
+  } else {
+    physicsDesc.textContent='ديناميكا دورانية · جاذبية · حرارة · كهرباء · مغناطيسية · ضوء';
+  }
+  chemCard.style.display='block';
+  document.getElementById('subjectMenu').style.display='flex';
+}
+
+function selectSubject(subject){
+  selectedSubject = subject;
+  let questions, labelText, descText, titleText;
+  if(subject==='chemistry'){
+    questions = selectedGrade===9 ? QUESTIONS_CHEM_9 : QUESTIONS_CHEM_10;
+    labelText = `🧪 كيمياء الصف ${selectedGrade===9?'التاسع':'العاشر'} — أجب للاستمرار!`;
+    titleText = `🧪 كيمياء الصف ${selectedGrade===9?'التاسع':'العاشر'}`;
+    descText = selectedGrade===9
+      ? 'الجدول الدوري · التفاعلات · المحاليل · الروابط · المعادلات'
+      : 'الروابط الجزيئية · الكيمياء الحرارية · التوازن · الأحماض · الكهروكيمياء';
+  } else {
+    questions = selectedGrade===9 ? QUESTIONS_9 : QUESTIONS_10;
+    labelText = `⚡ فيزياء الصف ${selectedGrade===9?'التاسع':'العاشر'} — أجب للاستمرار!`;
+    titleText = selectedGrade===9 ? '⚛️ فيزياء الصف التاسع' : '⚛️ فيزياء الصف العاشر';
+    descText = selectedGrade===9 ? 'حركة · قوى · طاقة · أمواج · كهرباء · ضغط' : 'ديناميكا دورانية · جاذبية · حرارة · كهرباء · مغناطيسية · ضوء';
+  }
+  ALL_QUESTIONS = questions;
+  document.getElementById('subjectMenu').style.display='none';
+  document.getElementById('wrap').style.display='flex';
+  const gradeSubjectLabel = subject==='chemistry'
+    ? `🧪 الصف ${selectedGrade===9?'التاسع':'العاشر'} - كيمياء`
+    : (selectedGrade===9?'📘 الصف التاسع':'📗 الصف العاشر');
+  document.getElementById('gradeLabel').textContent = gradeSubjectLabel;
+  document.getElementById('qlabelEl').textContent = labelText;
+  const ov=document.getElementById('overlay');
+  document.getElementById('ovTitle').textContent = titleText;
+  document.getElementById('ovMsg').textContent = descText;
+  ov.style.display='flex';
+  resizeCanvas();
+  buildBg();
+}
+
+// Shuffle array helper
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+// Obstacle type catalogue (shape/appearance variety)
+const OB_TYPES = ['block','spike','barrel','crate','barrier','saw'];
+
+let state='idle', score=0, lives=3, spd=2.5, frameN=0, paused=false;
+let player, obstacles, bgOff, hitCD, questionPool;
+let offBg=null, usedQIdx=new Set();
+
+function getQuestion(){
+  // cycle through shuffled pool, reset when exhausted
+  if(usedQIdx.size >= questionPool.length) usedQIdx.clear();
+  let idx;
+  do { idx = Math.floor(Math.random()*questionPool.length); } while(usedQIdx.has(idx));
+  usedQIdx.add(idx);
+  return questionPool[idx];
+}
+
+// ── Background ────────────────────────────────────────────────
+function buildBg(){
+  const bw=W(), bh=H();
+  const ob=document.createElement('canvas');
+  ob.width=bw*2; ob.height=bh;
+  const c=ob.getContext('2d');
+  c.fillStyle='#0d1b2a'; c.fillRect(0,0,bw*2,bh);
+  // stars
+  for(let i=0;i<200;i++){
+    c.fillStyle=`rgba(255,255,255,${0.2+Math.random()*0.6})`;
+    c.fillRect(Math.random()*bw*2, Math.random()*(bh*0.5), Math.random()<.25?2:1, Math.random()<.25?2:1);
+  }
+  // moon
+  c.fillStyle='#f5f0dc'; c.beginPath(); c.arc(bw*0.85,45,22,0,Math.PI*2); c.fill();
+  c.fillStyle='#0d1b2a'; c.beginPath(); c.arc(bw*0.85+10,40,18,0,Math.PI*2); c.fill();
+  // buildings
+  const skyLimit = laneFloor(2)-20;
+  const bldgs=[{x:0,w:48,h:85},{x:53,w:32,h:62},{x:92,w:58,h:108},{x:156,w:44,h:74},
+    {x:207,w:62,h:98},{x:276,w:38,h:66},{x:322,w:54,h:112},{x:384,w:50,h:80},
+    {x:442,w:56,h:95},{x:505,w:42,h:70},{x:555,w:60,h:104},{x:623,w:48,h:78},
+    {x:678,w:40,h:68},{x:725,w:52,h:90},{x:784,w:36,h:60},
+    {x:840,w:48,h:85},{x:893,w:32,h:62},{x:932,w:58,h:108},{x:996,w:44,h:74},
+    {x:1047,w:62,h:98},{x:1116,w:38,h:66},{x:1162,w:54,h:112},{x:1224,w:50,h:80}];
+  bldgs.forEach(b=>{
+    c.fillStyle='#1a2a3a';
+    c.fillRect(b.x, skyLimit-b.h, b.w, b.h);
+    c.fillStyle='#2a3a4a'; c.fillRect(b.x+b.w/2-1,skyLimit-b.h-12,2,12);
+    for(let wx=b.x+5;wx<b.x+b.w-8;wx+=11){
+      for(let wy=skyLimit-b.h+8;wy<skyLimit-6;wy+=14){
+        c.fillStyle=Math.random()>.45?'#fbbf2466':'#1e40af44';
+        c.fillRect(wx,wy,6,8);
+      }
+    }
+  });
+  // lane bands
+  for(let ln=0;ln<LANE_COUNT;ln++){
+    const fy=laneFloor(ln), ty2=fy-LANE_H();
+    c.fillStyle=ln%2===0?'#0f1825':'#111e2e';
+    c.fillRect(0,ty2,bw*2,LANE_H());
+    c.fillStyle='#ffffff22'; c.fillRect(0,fy-2,bw*2,3);
+    c.fillStyle='#ffffff08'; c.fillRect(0,ty2,bw*2,2);
+  }
+  // ground
+  c.fillStyle='#080e18'; c.fillRect(0,BASE_Y(),bw*2,bh-BASE_Y());
+  offBg=ob;
+}
+
+function drawBg(){
+  const bw=W(), bh=H();
+  const off=bgOff%(bw);
+  ctx.drawImage(offBg,off,0,bw-off,bh,0,0,bw-off,bh);
+  ctx.drawImage(offBg,0,0,off,bh,bw-off,0,off,bh);
+  // animated dashes
+  ctx.lineWidth=1.5; ctx.setLineDash([22,16]);
+  for(let ln=0;ln<LANE_COUNT;ln++){
+    const fy=laneFloor(ln);
+    ctx.strokeStyle='rgba(255,255,255,0.1)';
+    ctx.lineDashOffset=-(bgOff%38);
+    ctx.beginPath(); ctx.moveTo(0,fy-1); ctx.lineTo(bw,fy-1); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+}
+
+// ── Player ────────────────────────────────────────────────────
+function drawPlayer(){
+  const targetY=laneFloor(player.lane);
+  player.displayY+=(targetY-player.displayY)*0.2;
+  const py=player.displayY, px=player.x;
+  const run=Math.sin(frameN*0.28);
+  ctx.save(); ctx.translate(px,py);
+  // shadow
+  ctx.fillStyle='rgba(0,0,0,0.35)';
+  ctx.beginPath(); ctx.ellipse(0,0,18,5,0,0,Math.PI*2); ctx.fill();
+  // legs
+  const la=run*12;
+  ctx.fillStyle='#1a4a8a';
+  ctx.fillRect(-12,-28,10,28+la); ctx.fillRect(2,-28,10,28-la);
+  // shoes
+  ctx.fillStyle='#c0392b';
+  ctx.fillRect(-15,-3+la,14,7); ctx.fillRect(1,-3-la,14,7);
+  // body
+  ctx.fillStyle='#6c5ce7'; ctx.fillRect(-14,-62,28,34);
+  ctx.fillStyle='#a29bfe'; ctx.fillRect(-14,-58,4,28); ctx.fillRect(10,-58,4,28);
+  // arms
+  ctx.fillStyle='#6c5ce7';
+  ctx.fillRect(-22,-60,8,24+run*5); ctx.fillRect(14,-60,8,24-run*5);
+  // neck
+  ctx.fillStyle='#fdcb9e'; ctx.fillRect(-5,-68,10,8);
+  // head
+  ctx.fillStyle='#fdcb9e'; ctx.fillRect(-13,-88,26,22);
+  // hair
+  ctx.fillStyle='#2c2066'; ctx.fillRect(-13,-96,26,12);
+  ctx.fillRect(-13,-88,3,5); ctx.fillRect(10,-88,3,5);
+  // eyes
+  ctx.fillStyle='#1a1a2e'; ctx.fillRect(-7,-82,5,5); ctx.fillRect(2,-82,5,5);
+  // mouth
+  ctx.fillStyle='#c0392b'; ctx.fillRect(-4,-73,8,3);
+  // backpack
+  ctx.fillStyle='#00695c'; ctx.fillRect(14,-60,9,24);
+  ctx.fillStyle='#00897b'; ctx.fillRect(15,-58,7,9);
+  ctx.restore();
+}
+
+// ── Obstacle drawing by type ──────────────────────────────────
+function drawBlock(ob){
+  if(ob.hit||ob.scored) return;
+  const alpha=ob.flash>0?(Math.floor(ob.flash/4)%2===0?0.45:1):1;
+  ctx.globalAlpha=alpha;
+  ctx.save();
+  const bx=ob.x-BLOCK_W/2, by=blockTopY(ob.lane);
+  const bw=BLOCK_W, bh=BLOCK_H;
+
+  if(ob.isCorrect){
+    // GREEN COIN / GEM
+    ctx.fillStyle='#0a5c45';
+    ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,8); ctx.fill();
+    ctx.fillStyle='#00b894';
+    ctx.beginPath(); ctx.roundRect(bx+4,by+4,bw-8,18,5); ctx.fill();
+    ctx.strokeStyle='#00b89433'; ctx.lineWidth=1;
+    for(let gx=bx+12;gx<bx+bw-4;gx+=12){ctx.beginPath();ctx.moveTo(gx,by+2);ctx.lineTo(gx,by+bh-2);ctx.stroke();}
+    ctx.fillStyle='rgba(255,255,255,0.15)';
+    ctx.beginPath(); ctx.roundRect(bx+6,by+6,bw-12,10,4); ctx.fill();
+    ctx.fillStyle='#d4ffee'; ctx.font='bold 20px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('✓',ob.x,by+bh/2+9);
+    ctx.fillStyle='#55efc4'; ctx.font='500 9px sans-serif';
+    ctx.fillText(ob.label.length>10?ob.label.slice(0,10)+'…':ob.label,ob.x,by+bh-7);
+    ctx.strokeStyle='#00b894'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,8); ctx.stroke();
+  } else {
+    // Different visual per obstacle type
+    const t=ob.obsType;
+    if(t==='barrel'){
+      // rounded barrel
+      ctx.fillStyle='#7b4f12';
+      ctx.beginPath(); ctx.roundRect(bx+4,by,bw-8,bh,14); ctx.fill();
+      ctx.strokeStyle='#c8a96e'; ctx.lineWidth=3;
+      [by+12,by+bh/2,by+bh-12].forEach(ry=>{
+        ctx.beginPath(); ctx.moveTo(bx+4,ry); ctx.lineTo(bx+bw-4,ry); ctx.stroke();
+      });
+      ctx.fillStyle='#ffcc88'; ctx.font='bold 18px sans-serif'; ctx.textAlign='center';
+      ctx.fillText('!',ob.x,by+bh/2+7);
+      ctx.strokeStyle='#c8a96e'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.roundRect(bx+4,by,bw-8,bh,14); ctx.stroke();
+    } else if(t==='spike'){
+      // spiky hazard
+      ctx.fillStyle='#3d0000';
+      ctx.beginPath(); ctx.roundRect(bx,by+bh*0.5,bw,bh*0.5,{lowerLeft:6,lowerRight:6}); ctx.fill();
+      // spikes on top
+      ctx.fillStyle='#c0392b';
+      const sw=bw/5;
+      for(let si=0;si<5;si++){
+        ctx.beginPath();
+        ctx.moveTo(bx+si*sw,by+bh*0.5);
+        ctx.lineTo(bx+si*sw+sw/2,by+bh*0.1);
+        ctx.lineTo(bx+(si+1)*sw,by+bh*0.5);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.strokeStyle='#ff6b6b'; ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.roundRect(bx,by+bh*0.5,bw,bh*0.5,{lowerLeft:6,lowerRight:6}); ctx.stroke();
+      ctx.fillStyle='#ffe0d6'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+      ctx.fillText('⚠',ob.x,by+bh*0.78);
+    } else if(t==='crate'){
+      // wooden crate
+      ctx.fillStyle='#8B5e3c';
+      ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,4); ctx.fill();
+      // wood grain lines
+      ctx.strokeStyle='#6b4423'; ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.moveTo(bx,by+bh/3); ctx.lineTo(bx+bw,by+bh/3); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bx,by+bh*2/3); ctx.lineTo(bx+bw,by+bh*2/3); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bx+bw/2,by); ctx.lineTo(bx+bw/2,by+bh); ctx.stroke();
+      // X mark
+      ctx.strokeStyle='#ffcc88'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(bx+8,by+8); ctx.lineTo(bx+bw-8,by+bh-8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bx+bw-8,by+8); ctx.lineTo(bx+8,by+bh-8); ctx.stroke();
+      ctx.strokeStyle='#c8a96e'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,4); ctx.stroke();
+    } else if(t==='barrier'){
+      // road barrier / striped
+      ctx.fillStyle='#e74c3c';
+      ctx.fillRect(bx,by,bw,bh);
+      // diagonal stripes
+      ctx.save();
+      ctx.beginPath(); ctx.rect(bx,by,bw,bh); ctx.clip();
+      ctx.fillStyle='#fff';
+      for(let si=-bh;si<bw+bh;si+=18){
+        ctx.beginPath();
+        ctx.moveTo(bx+si,by);
+        ctx.lineTo(bx+si+12,by);
+        ctx.lineTo(bx+si+12-bh,by+bh);
+        ctx.lineTo(bx+si-bh,by+bh);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+      // overlay label
+      ctx.fillStyle='rgba(0,0,0,0.5)'; ctx.fillRect(bx,by+bh/2-10,bw,20);
+      ctx.fillStyle='#fff'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
+      ctx.fillText('قف',ob.x,by+bh/2+5);
+      ctx.strokeStyle='#c0392b'; ctx.lineWidth=2;
+      ctx.strokeRect(bx,by,bw,bh);
+    } else if(t==='saw'){
+      // spinning saw blade
+      const cx2=ob.x, cy2=by+bh/2;
+      const r=bh/2-2;
+      ctx.fillStyle='#888';
+      ctx.beginPath(); ctx.arc(cx2,cy2,r,0,Math.PI*2); ctx.fill();
+      // teeth
+      ctx.strokeStyle='#ccc'; ctx.lineWidth=2;
+      const ang=(frameN*0.08)%(Math.PI*2);
+      for(let ti=0;ti<8;ti++){
+        const a=ang+ti*(Math.PI/4);
+        ctx.beginPath();
+        ctx.moveTo(cx2+Math.cos(a)*r*0.7,cy2+Math.sin(a)*r*0.7);
+        ctx.lineTo(cx2+Math.cos(a)*r*1.1,cy2+Math.sin(a)*r*1.1);
+        ctx.stroke();
+      }
+      ctx.fillStyle='#555';
+      ctx.beginPath(); ctx.arc(cx2,cy2,r*0.35,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='#bbb'; ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.arc(cx2,cy2,r,0,Math.PI*2); ctx.stroke();
+      // ? label below
+      ctx.fillStyle='#ffe0d6'; ctx.font='bold 13px sans-serif'; ctx.textAlign='center';
+      ctx.fillText('?',cx2,by+bh+14);
+    } else {
+      // default block
+      ctx.fillStyle='#5c1a0a';
+      ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,8); ctx.fill();
+      ctx.strokeStyle='#7a2510'; ctx.lineWidth=1;
+      for(let row=by+14;row<by+bh;row+=14){ctx.beginPath();ctx.moveTo(bx,row);ctx.lineTo(bx+bw,row);ctx.stroke();}
+      ctx.fillStyle='#c0392b';
+      ctx.beginPath(); ctx.roundRect(bx,by,bw,11,{upperLeft:8,upperRight:8,lowerLeft:0,lowerRight:0}); ctx.fill();
+      ctx.fillStyle='#ffe0d6'; ctx.font='bold 22px sans-serif'; ctx.textAlign='center';
+      ctx.fillText('?',ob.x,by+bh/2+10);
+      ctx.strokeStyle='#e74c3c'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,8); ctx.stroke();
+    }
+
+    // label on non-saw types
+    if(t!=='spike'&&t!=='saw'){
+      ctx.fillStyle='rgba(0,0,0,0.55)'; ctx.fillRect(bx,by+bh-18,bw,18);
+      ctx.fillStyle='#ffb3a0'; ctx.font='500 9px sans-serif'; ctx.textAlign='center';
+      ctx.fillText(ob.label.length>10?ob.label.slice(0,10)+'…':ob.label,ob.x,by+bh-6);
+    }
+
+    // flash ring
+    if(ob.flash>0){
+      ctx.strokeStyle='#ff7675'; ctx.lineWidth=3; ctx.globalAlpha=0.4;
+      ctx.beginPath(); ctx.roundRect(bx-4,by-4,bw+8,bh+8,12); ctx.stroke();
+    }
+  }
+  ctx.restore();
+  ctx.globalAlpha=1;
+}
+
+// ── Collision ─────────────────────────────────────────────────
+function collides(ob){
+  if(ob.hit||ob.scored) return false;
+  const pFeet=player.displayY, pTop=player.displayY-PLAYER_H;
+  const pLeft=player.x-PLAYER_W/2, pRight=player.x+PLAYER_W/2;
+  const bLeft=ob.x-BLOCK_W/2, bRight=ob.x+BLOCK_W/2;
+  const bTop=blockTopY(ob.lane), bBot=laneFloor(ob.lane);
+  return pRight>bLeft && pLeft<bRight && pFeet>bTop && pTop<bBot;
+}
+
+// ── Question UI ───────────────────────────────────────────────
+function showQ(ob){
+  paused=true;
+  document.getElementById('qtext').textContent=ob.qRef.q;
+  const od=document.getElementById('opts'); od.innerHTML='';
+  // Randomise option order display (but track correct answer)
+  const indices=[0,1,2,3];
+  const displayOrder=shuffle(indices);
+  const correctDisplayIdx=displayOrder.indexOf(ob.qRef.ans);
+  displayOrder.forEach((origIdx,dispIdx)=>{
+    const b=document.createElement('button');
+    b.className='opt-btn';
+    b.innerHTML=`<span class="badge">${['A','B','C','D'][dispIdx]}</span><span>${ob.qRef.opts[origIdx]}</span><span class="mark"></span>`;
+    b.onclick=()=>answer(dispIdx===correctDisplayIdx,dispIdx,correctDisplayIdx);
+    od.appendChild(b);
+  });
+  document.getElementById('qpanel').style.display='block';
+  canvas.style.borderRadius='var(--border-radius-lg) var(--border-radius-lg) 0 0';
+}
+
+function hideQ(){
+  document.getElementById('qpanel').style.display='none';
+  canvas.style.borderRadius='var(--border-radius-lg)';
+}
+
+function showFeedback(text,color){
+  const f=document.getElementById('feedback');
+  f.textContent=text; f.style.color=color; f.style.opacity='1';
+  setTimeout(()=>f.style.opacity='0',900);
+}
+
+function answer(correct,chosenIdx,correctIdx){
+  document.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+  const btns=document.querySelectorAll('.opt-btn');
+  if(correct){
+    btns[chosenIdx].classList.add('correct');
+    btns[chosenIdx].querySelector('.mark').textContent='✓';
+    score+=50; showFeedback('+50 صحيح! ⚡','#00b894');
+  } else {
+    btns[chosenIdx].classList.add('wrong');
+    btns[chosenIdx].querySelector('.mark').textContent='✗';
+    btns[correctIdx].classList.add('correct');
+    btns[correctIdx].querySelector('.mark').textContent='✓';
+    lives=Math.max(0,lives-1);
+    showFeedback('خطأ! -1 حياة ❌','#ff7675');
+    if(lives===0){updateHUD();setTimeout(endGame,1100);return;}
+  }
+  updateHUD();
+  setTimeout(()=>{
+    hideQ();
+    paused=false;
+    requestAnimationFrame(loop); // ← restart the loop after answering
+  },1050);
+}
+
+function updateHUD(){
+  document.getElementById('scoreEl').textContent=score;
+  document.getElementById('livesEl').textContent='❤️'.repeat(lives)+'🖤'.repeat(Math.max(0,3-lives));
+  document.getElementById('speedEl').textContent=spd.toFixed(1)+'x';
+}
+
+// ── Spawn — varied obstacle patterns ─────────────────────────
+let spawnTimer=0;
+function trySpawn(){
+  spawnTimer--;
+  if(spawnTimer>0) return;
+  // gap shrinks faster with score, minimum 28 frames
+  spawnTimer=Math.round(Math.max(28, 90-score/8));
+
+  const pattern=Math.floor(Math.random()*9);
+  if(pattern===0){
+    // single random lane
+    spawnOne(Math.floor(Math.random()*3));
+  } else if(pattern===1){
+    // two obstacles, different lanes, staggered
+    const l1=Math.floor(Math.random()*3);
+    let l2=Math.floor(Math.random()*3);
+    while(l2===l1) l2=Math.floor(Math.random()*3);
+    spawnOne(l1,0); spawnOne(l2,55);
+  } else if(pattern===2){
+    // gap — two lanes blocked, one free
+    const free=Math.floor(Math.random()*3);
+    for(let ln=0;ln<3;ln++) if(ln!==free) spawnOne(ln,0);
+  } else if(pattern===3){
+    // three in a row on same lane
+    const ln=Math.floor(Math.random()*3);
+    spawnOne(ln,0); spawnOne(ln,75); spawnOne(ln,150);
+  } else if(pattern===4){
+    // rapid triple — all 3 lanes close together
+    spawnOne(0,0); spawnOne(1,35); spawnOne(2,70);
+  } else if(pattern===5){
+    // double wall — two waves of two
+    const l1=Math.floor(Math.random()*3), l2=(l1+1)%3;
+    spawnOne(l1,0); spawnOne(l2,0);
+    spawnOne((l1+2)%3,85);
+  } else if(pattern===6){
+    // zig-zag — forces lane switching
+    spawnOne(0,0); spawnOne(2,60); spawnOne(1,120); spawnOne(0,180);
+  } else if(pattern===7){
+    // two lanes, tight stagger
+    const l1=Math.floor(Math.random()*3);
+    let l2=Math.floor(Math.random()*3);
+    while(l2===l1) l2=Math.floor(Math.random()*3);
+    spawnOne(l1,0); spawnOne(l2,40); spawnOne(l1,80);
+  } else {
+    // single but fast follow-up
+    const ln=Math.floor(Math.random()*3);
+    spawnOne(ln,0); spawnOne(ln,65);
+  }
+}
+
+function spawnOne(lane, xOffset=0){
+  const q=getQuestion();
+  // randomise which option appears on this block
+  const oi=Math.floor(Math.random()*4);
+  const isCorrect=oi===q.ans;
+  const obsType=isCorrect?'gem':OB_TYPES[Math.floor(Math.random()*OB_TYPES.length)];
+  obstacles.push({
+    x:W()+BLOCK_W+xOffset, lane,
+    label:q.opts[oi],
+    isCorrect, qRef:q, obsType,
+    flash:0, hit:false, scored:false
+  });
+}
+
+// ── Game loop ─────────────────────────────────────────────────
+function resetGame(){
+  score=0; lives=3; spd=3.5; frameN=0; paused=false; bgOff=0;
+  obstacles=[]; hitCD=0; spawnTimer=45; usedQIdx=new Set();
+  questionPool=shuffle(ALL_QUESTIONS);
+  player={x:110, lane:0, displayY:laneFloor(0)};
+  updateHUD();
+}
+
+function endGame(){
+  state='over'; hideQ();
+  document.getElementById('pauseBtn').style.display='none';
+  const lvl=score<100?'مبتدئ':score<300?'طالب':score<600?'فيزيائي':'أينشتاين!';
+  const ov=document.getElementById('overlay');
+  document.getElementById('ovTitle').textContent='انتهت اللعبة 🏁';
+  document.getElementById('ovMsg').innerHTML=`النقاط: <strong style="font-size:22px">${score}</strong><br><span style="opacity:.6;font-size:13px">مستوى الفيزياء: ${lvl}</span>`;
+  ov.style.display='flex';
+  document.getElementById('startBtn').onclick=startGame;
+  document.getElementById('changeGradeBtn').onclick=()=>{
+    ov.style.display='none';
+    document.getElementById('wrap').style.display='none';
+    showGradeSelect();
+  };
+}
+
+function startGame(){
+  document.getElementById('overlay').style.display='none';
+  document.getElementById('pauseBtn').style.display='block';
+  hideQ(); resetGame(); state='running';
+  requestAnimationFrame(loop);
+}
+
+// Wire up overlay buttons
+document.getElementById('startBtn').onclick=startGame;
+document.getElementById('changeGradeBtn').onclick=()=>{
+  document.getElementById('overlay').style.display='none';
+  document.getElementById('wrap').style.display='none';
+  showGradeSelect();
+};
+
+function loop(){
+  if(state!=='running') return;
+  if(paused) return; // loop will be restarted by togglePause or answer
+  requestAnimationFrame(loop);
+  frameN++; bgOff+=spd*0.7;
+  spd=Math.min(12,3.5+score/400); updateHUD();
+  trySpawn();
+  obstacles.forEach(ob=>{ob.x-=spd; if(ob.flash>0)ob.flash--;});
+  obstacles=obstacles.filter(ob=>ob.x>-BLOCK_W-10);
+  player.displayY+=(laneFloor(player.lane)-player.displayY)*0.2;
+  if(hitCD>0) hitCD--;
+  else {
+    for(const ob of obstacles){
+      if(collides(ob)){
+        if(ob.isCorrect){ob.hit=true;score+=30;showFeedback('+30 ✓','#00b894');updateHUD();}
+        else if(!ob.scored){ob.flash=30;hitCD=110;showQ(ob);}
+        break;
+      }
+      if(!ob.isCorrect&&!ob.scored&&ob.x<player.x-BLOCK_W){ob.scored=true;score+=8;updateHUD();}
+    }
+  }
+  if(lives<=0){endGame();return;}
+  ctx.clearRect(0,0,W(),H());
+  drawBg();
+  obstacles.forEach(drawBlock);
+  drawPlayer();
+  for(let ln=0;ln<LANE_COUNT;ln++){
+    const fy=laneFloor(ln);
+    ctx.fillStyle=ln===player.lane?'rgba(108,92,231,0.4)':'rgba(255,255,255,0.04)';
+    ctx.fillRect(0,fy-LANE_H(),5,LANE_H());
+  }
+}
+
+// ── Pause Menu ────────────────────────────────────────────────
+function togglePause(){
+  if(state!=='running') return;
+  // Don't allow pausing/unpausing while a question panel is open
+  if(document.getElementById('qpanel').style.display==='block') return;
+  const pm=document.getElementById('pauseMenu');
+  if(!paused){
+    paused=true;
+    pm.style.display='flex';
+  } else {
+    paused=false;
+    pm.style.display='none';
+    requestAnimationFrame(loop); // restart loop on resume
+  }
+}
+
+function quitGame(){
+  paused=false;
+  state='over';
+  document.getElementById('pauseMenu').style.display='none';
+  document.getElementById('pauseBtn').style.display='none';
+  hideQ();
+  document.getElementById('wrap').style.display='none';
+  showSubjectSelect(selectedGrade);
+}
+
+// ── Controls ──────────────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    e.preventDefault();
+    if(state==='running') togglePause();
+    return;
+  }
+  if(state!=='running'||paused) return;
+  if(e.key==='ArrowUp'||e.key==='w'||e.key==='W'){e.preventDefault();if(player.lane<LANE_COUNT-1)player.lane++;}
+  if(e.key==='ArrowDown'||e.key==='s'||e.key==='S'){e.preventDefault();if(player.lane>0)player.lane--;}
+});
+let ty=0;
+canvas.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
+canvas.addEventListener('touchend',e=>{
+  if(state!=='running'||paused) return;
+  const dy=ty-e.changedTouches[0].clientY;
+  if(dy>25&&player.lane<LANE_COUNT-1)player.lane++;
+  else if(dy<-25&&player.lane>0)player.lane--;
+},{passive:true});
+
+// ── Init — show main menu ─────────────────────────────────────
+showMainMenu();
+
+// ── Fullscreen canvas resize ───────────────────────────────────
+function resizeCanvas(){
+  const hudH = document.getElementById('hud').offsetHeight;
+  const newW = window.innerWidth;
+  const newH = window.innerHeight - hudH;
+  if(canvas.width === newW && canvas.height === newH) return;
+  canvas.width  = newW;
+  canvas.height = newH;
+  // Recompute all geometry that depends on W / H
+  W_cur = newW; H_cur = newH;
+  offBg = null; // force background rebuild
+  buildBg();
+}
+let W_cur = canvas.width, H_cur = canvas.height;
+window.addEventListener('resize', ()=>{ resizeCanvas(); });
+resizeCanvas();
+</script>
+
+<!-- PWA Install Banner -->
+<div id="installBanner">
+  <div class="ib-icon">⚛️</div>
+  <div class="ib-text">
+    <div class="ib-title">ثبّت التطبيق!</div>
+    <div class="ib-sub">العب بدون إنترنت في أي وقت</div>
+  </div>
+  <button class="ib-btn" id="installBtn">تثبيت</button>
+  <button class="ib-close" id="closeBanner">✕</button>
+</div>
+
+<script>
+// ── Service Worker Registration ─────────────────────────────
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(reg => {
+      console.log('SW registered:', reg.scope);
+    }).catch(err => console.log('SW error:', err));
+  });
+}
+
+// ── PWA Install Prompt ───────────────────────────────────────
+let deferredPrompt = null;
+const banner = document.getElementById('installBanner');
+const installBtn = document.getElementById('installBtn');
+const closeBanner = document.getElementById('closeBanner');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show banner after a short delay (let game load first)
+  setTimeout(() => { banner.style.display = 'flex'; }, 3000);
+});
+
+installBtn.addEventListener('click', async () => {
+  if(!deferredPrompt) return;
+  banner.style.display = 'none';
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  console.log('Install outcome:', outcome);
+  deferredPrompt = null;
+});
+
+closeBanner.addEventListener('click', () => {
+  banner.style.display = 'none';
+});
+
+window.addEventListener('appinstalled', () => {
+  banner.style.display = 'none';
+  deferredPrompt = null;
+});
+</script>
+</body>
+</html>
